@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aniq &amp; Mahnoor · Shalima invitation</title>
+<meta name="claude:search" content="A mobile wedding reception invitation that opens from a sealed envelope printed with a floral border into an illustrated portrait of the couple. Below it sit the printed invitation card, a countdown, the venue with a map button, a save-to-calendar button and RSVP contacts. Styled in navy, vermilion and gold like a Mughal garden miniature.">
+<meta name="theme-color" content="#1b1a3b">
+<meta name="description" content="You are invited to the Shalima of Syed Aniq Raza Naqvi & Mahnoor Shafqat, Sunday 17th January 2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aniq &amp; Mahnoor · Shalima Invitation">
+<meta property="og:description" content="Sunday 17th January 2027 · Karachi Parsi Institute. Tap to open the invitation.">
+<!-- Link preview: assumes the repository is named aniq-mahnoor-shalima -->
+<meta property="og:image" content="https://aniqraza.github.io/aniq-mahnoor-shalima/img/og.jpg">
+<meta property="og:url" content="https://aniqraza.github.io/aniq-mahnoor-shalima/">
+<link rel="artifact-thumbnail" href="img/og.jpg">
+<link rel="preload" href="img/cover.jpg" as="image">
+<style>
+/* VOICE: tender, festive, formal; few words, lots of air.
+   IDEA: a sealed envelope that opens onto a Mughal-garden miniature, then the printed card.
+   PICTURE: the couple's own illustration, full height, with vermilion blossoms drifting.
+   COLOUR and TYPE: navy night field, vermilion and gold accents, sand-to-mint card ground; EB Garamond + Kaushan Script, as on the card.
+   LAYOUT: one phone-height scene per section, snapping vertically; centred single column. */
+@font-face{font-family:"EB Garamond";src:url(fonts/garamond.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/garamond-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-italic.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:"Kaushan Script";src:url(fonts/kaushan.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--navy:#1b1a3b;--red:#c8432a;--gold:#e59e2f;--sand:#e2caa1;--mint:#cfe4c9;--ink:#2a2420;--teal:#7fc6c4;--serif:"EB Garamond",Garamond,Georgia,serif;--script:"Kaushan Script","Brush Script MT",cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:var(--ink);font:17px/1.55 var(--serif);overflow-x:clip}
+body.locked{overflow:hidden;height:100svh}
+a{color:inherit}
+section{position:relative;scroll-snap-align:start}
+
+/* ---------- Envelope ---------- */
+#env{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:28px;padding:24px;
+  background:radial-gradient(120% 70% at 50% 0%,#2a2958 0%,var(--navy) 60%,#121130 100%);transition:opacity .9s ease .2s,visibility 0s 1.1s}
+#env.gone{opacity:0;visibility:hidden}
+.env-top{position:relative;z-index:5;text-align:center;color:#f6e6c3}
+.env-top p{margin:0;font-style:italic;font-size:20px;opacity:.85}
+.env-top h1{margin:4px 0 0;font:400 clamp(38px,11vw,54px)/1.1 var(--script);color:#f6e6c3}
+.envelope{position:relative;width:min(84vw,360px);aspect-ratio:1.45;perspective:900px;cursor:pointer;border:0;padding:0;background:none;
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,.5));transition:transform 1s cubic-bezier(.5,0,.3,1) .7s}
+.envelope:focus-visible{outline:3px solid var(--red);outline-offset:8px;border-radius:6px}
+.env-body,.env-flap{position:absolute;inset:0;border-radius:6px}
+.env-body{background:linear-gradient(#ecd9b2,#dcc293);box-shadow:inset 0 0 0 2px var(--gold)}
+.env-body::after{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(155deg,transparent 49.5%,rgba(160,110,40,.45) 50%,transparent 50.8%),linear-gradient(25deg,transparent 49.5%,rgba(160,110,40,.45) 50%,transparent 50.8%)}
+.env-flap{height:62%;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s cubic-bezier(.6,0,.3,1);z-index:2;
+  background:url(img/band.jpg) center top/150% auto,var(--navy)}
+.env-flap::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 60%,rgba(0,0,0,.2))}
+.seal{position:absolute;left:50%;top:62%;z-index:3;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#ffd27a,var(--gold) 55%,#a8681a);box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 0 0 4px rgba(255,255,255,.18),inset 0 0 0 6px rgba(168,104,26,.6);
+  color:var(--navy);font:italic 600 28px/1 "Cormorant Garamond",var(--serif);transition:opacity .4s,transform .4s;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.env-hint{margin:0;color:#f6e6c3;font-size:16px;letter-spacing:.02em;opacity:.8}
+#env.open .env-flap{transform:rotateX(180deg);z-index:0}
+#env.open .env-top,#env.open .env-hint{opacity:0;transform:translateY(-12px)}
+.env-top,.env-hint{transition:opacity .35s,transform .35s}
+#env.open .seal{opacity:0;transform:scale(.6);animation:none}
+#env.open .envelope{transform:translateY(120vh)}
+
+/* ---------- Music button ---------- */
+#music{position:fixed;z-index:40;top:calc(env(safe-area-inset-top) + 12px);right:12px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);
+  background:rgba(27,26,59,.75);color:var(--gold);display:none;place-items:center;cursor:pointer;backdrop-filter:blur(4px)}
+#music.show{display:grid}
+#music svg{width:20px;height:20px}
+#music:not(.on) .wave{opacity:.25}
+
+/* ---------- Cover ---------- */
+#cover{height:100svh;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(circle,#f6efd9 0 1.2px,transparent 1.8px) 0 0/26px 26px,var(--navy)}
+.frame{position:relative;width:min(100vw,calc(100svh * .5625));aspect-ratio:9/16}
+.frame>img{display:block;width:100%;height:100%;object-fit:cover}
+#cover .frame{box-shadow:0 0 0 2px var(--gold),0 20px 60px rgba(0,0,0,.5)}
+.cue{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:2px;
+  color:#f8e8c4;font-size:15px;letter-spacing:.04em;white-space:nowrap;text-decoration:none;padding:8px 18px 6px;border-radius:30px;background:rgba(27,26,59,.88);box-shadow:0 0 0 1.5px var(--gold),0 4px 14px rgba(0,0,0,.35)}
+.cue:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.cue svg{width:18px;height:18px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+
+/* ---------- Card ---------- */
+#card{min-height:100svh;display:grid;place-items:center;background:linear-gradient(var(--sand),#ddd6ae 60%,var(--mint))}
+#card .frame{box-shadow:0 10px 40px rgba(27,26,59,.25)}
+.hot{position:absolute;display:block;border-radius:10px}
+.hot:focus-visible{outline:3px solid var(--red)}
+.hot.venue{left:24%;top:66.6%;width:52%;height:8%}
+.hot.r1{left:14%;top:82.8%;width:34%;height:4.4%}
+.hot.r2{left:50.5%;top:82.8%;width:37%;height:4.4%}
+.hot.r3{left:33%;top:89.2%;width:33%;height:4.4%}
+.hot.venue::after{content:"";position:absolute;inset:-4px;border-radius:12px;border:1.5px solid rgba(200,67,42,.0);animation:ring 3s ease-in-out 1.5s infinite}
+@keyframes ring{0%,60%,100%{border-color:rgba(200,67,42,0)}30%{border-color:rgba(200,67,42,.7)}}
+
+/* ---------- Details ---------- */
+.page{min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(var(--sand),#ddd6ae 55%,var(--mint));text-align:center}
+.page .wrap{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%}
+#details .wrap{padding-bottom:90px}
+#rsvp-page{padding-bottom:env(safe-area-inset-bottom)}
+.band{display:block;width:100%;height:clamp(90px,30vw,170px);object-fit:cover;object-position:top}
+.band.flip{transform:scaleY(-1)}
+.wrap{max-width:460px;margin:0 auto;padding:8px 22px 40px}
+.kicker{margin:0;font-style:italic;font-size:19px}
+h2{margin:6px 0 2px;font:400 clamp(40px,12vw,52px)/1.1 var(--script);color:var(--navy)}
+.names{margin:0 0 8px;font-size:19px}
+.rule{display:flex;align-items:center;gap:12px;margin:26px 0 14px;font-weight:600;letter-spacing:.28em;font-size:15px;color:var(--navy)}
+.rule::before,.rule::after{content:"";flex:1;height:1.5px;background:currentColor;opacity:.55}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.count div{background:var(--navy);color:#f8e8c4;border-radius:10px;padding:10px 0 8px;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.count b{display:block;font:600 clamp(24px,7vw,30px)/1 var(--serif);font-variant-numeric:tabular-nums;color:#fff}
+.count span{font-size:13px;opacity:.85}
+.when{font-size:22px;font-weight:600;margin:4px 0 0;color:var(--navy)}
+.sub{margin:2px 0 0;font-size:18px}
+.venue-name{font-weight:600;font-size:20px;margin:0;color:var(--navy)}
+.addr{margin:2px 0 16px}
+.btns{display:grid;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 18px;border-radius:40px;text-decoration:none;font:600 17px/1.2 var(--serif);letter-spacing:.02em;
+  background:var(--red);color:#fff;box-shadow:0 4px 0 #8f2a17;transition:transform .15s}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8f2a17}
+.btn.alt{background:var(--navy);box-shadow:0 4px 0 #0c0b22;color:#f8e8c4}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rsvp{display:grid;gap:12px;text-align:center}
+.person{background:rgba(255,255,255,.45);border:1px solid rgba(27,26,59,.15);border-radius:14px;padding:12px 12px 14px}
+.person p{margin:0 0 2px;font-size:17px}
+.person .num{font-weight:600;font-size:18px;color:var(--navy);margin-bottom:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.person .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.person .btn{min-height:44px;font-size:15px;padding:8px 10px}
+.person .wa{background:#2f7d4f;box-shadow:0 4px 0 #1d5233}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
+</style>
+<script>
+/* Always start from the envelope: no restored scroll position or #page in the address */
+try{history.scrollRestoration="manual"}catch(e){}
+if(location.hash)history.replaceState(null,"",location.pathname+location.search);
+window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();else window.scrollTo(0,0)});
+</script>
+</head>
+<body class="locked">
+
+<div id="env" role="dialog" aria-label="Invitation envelope">
+  <div class="env-top"><p>You are invited to the Shalima of</p><h1>Aniq &amp; Mahnoor</h1></div>
+  <button class="envelope" id="open" aria-label="Open the invitation">
+    <span class="env-body"></span><span class="env-flap"></span><span class="seal"><span>A<small style="font-size:.6em;margin:0 1px">&amp;</small>M</span></span>
+  </button>
+  <p class="env-hint">Tap the seal to open</p>
+</div>
+
+<button id="music" aria-label="Play or pause music" title="Music">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="wave" d="M2 4l20 16"/></svg>
+</button>
+<audio id="audio" src="music.mp3" preload="auto" loop></audio>
+
+<main>
+  <section id="cover" aria-label="The couple">
+    <div class="frame">
+      <img src="img/cover.jpg" alt="Illustration of Aniq and Mahnoor in a garden with a fountain, golden arches and red blossoms" fetchpriority="high">
+    </div>
+    <a class="cue" href="#card">Swipe up for the invitation<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+  </section>
+
+  <section id="card" aria-label="Invitation card">
+    <div class="frame">
+      <img src="img/card.jpg" loading="lazy" alt="Bismillah. With the blessings of Allah, together with their families, Syed Aniq Raza Naqvi, son of Mr. and Mrs. Syed Talib Hussain Naqvi, and Mahnoor Shafqat, daughter of Mr. and Mrs. Shafqat Hussain, invite you to celebrate their Shalima on Sunday 17th January 2027 at 3:00 PM at Karachi Parsi Institute (Poolside), Mubarak Shaheed Road, Central Jacob Lines, Saddar, Karachi. RSVP: 0343 2538456 Talib Hussain and Roohi Talib; 0304 0060127 Jehangir Jamali and Aniya Fatima; 0334 3109124 Taha Rizvi and Farwa Naqvi.">
+      <a class="hot venue" href="https://maps.app.goo.gl/Hzyz5ScdTsy8jZCZ8" target="_blank" rel="noopener" aria-label="Open venue in Google Maps"></a>
+      <a class="hot r1" href="tel:+923432538456" aria-label="Call Talib Hussain and Roohi Talib"></a>
+      <a class="hot r2" href="tel:+923040060127" aria-label="Call Jehangir Jamali and Aniya Fatima"></a>
+      <a class="hot r3" href="tel:+923343109124" aria-label="Call Taha Rizvi and Farwa Naqvi"></a>
+    </div>
+    <a class="cue" href="#details">Swipe up for the venue &amp; map<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+  </section>
+
+  <section id="details" class="page" aria-label="Venue and map">
+    <img class="band" src="img/band.jpg" alt="" loading="lazy">
+    <div class="wrap">
+      <p class="kicker">Counting down to the</p>
+      <h2>Shalima</h2>
+      <p class="names">of Syed Aniq Raza Naqvi &amp; Mahnoor Shafqat</p>
+      <div class="count" id="count" aria-live="off">
+        <div><b id="cd-d">0</b><span>days</span></div><div><b id="cd-h">0</b><span>hours</span></div>
+        <div><b id="cd-m">0</b><span>mins</span></div><div><b id="cd-s">0</b><span>secs</span></div>
+      </div>
+      <p class="when">Sunday, 17th January 2027</p>
+      <p class="sub">3:00 PM</p>
+
+      <div class="rule">VENUE</div>
+      <p class="venue-name">Karachi Parsi Institute (Poolside)</p>
+      <p class="addr">Mubarak Shaheed Road, Central Jacob Lines,<br>Saddar, Karachi</p>
+      <div class="btns">
+        <a class="btn" href="https://maps.app.goo.gl/Hzyz5ScdTsy8jZCZ8" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.1 7-12a7 7 0 10-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Open in Google Maps</a>
+        <a class="btn alt" id="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Shalima%20of%20Aniq%20%26%20Mahnoor&amp;dates=20270117T100000Z%2F20270117T150000Z&amp;ctz=Asia%2FKarachi&amp;location=Karachi%20Parsi%20Institute%20(Poolside)%2C%20Mubarak%20Shaheed%20Rd%2C%20Central%20Jacob%20Lines%2C%20Karachi&amp;details=Shalima%20of%20Syed%20Aniq%20Raza%20Naqvi%20%26%20Mahnoor%20Shafqat.%20Map%3A%20https%3A%2F%2Fmaps.app.goo.gl%2FHzyz5ScdTsy8jZCZ8">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Save to calendar</a>
+      </div>
+
+    </div>
+    <a class="cue" href="#rsvp-page">Swipe up to RSVP<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+  </section>
+
+  <section id="rsvp-page" class="page" aria-label="RSVP">
+    <img class="band" src="img/band.jpg" alt="" loading="lazy">
+    <div class="wrap">
+      <p class="kicker">Kindly confirm your attendance</p>
+      <h2>RSVP</h2>
+      <div class="rsvp" id="rsvp"></div>
+    </div>
+    <img class="band flip" src="img/band.jpg" alt="" loading="lazy">
+  </section>
+</main>
+
+<script>
+{
+  const contacts=[
+    {num:"0343 2538456",intl:"923432538456",names:"Talib Hussain & Roohi Talib"},
+    {num:"0304 0060127",intl:"923040060127",names:"Jehangir Jamali & Aniya Fatima"},
+    {num:"0334 3109124",intl:"923343109124",names:"Taha Rizvi & Farwa Naqvi"}
+  ];
+  const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const phone='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>';
+  const chat='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-12.3 7.5L3 21l2-5.4A8.4 8.4 0 1121 11.5z"/></svg>';
+  document.getElementById("rsvp").innerHTML=contacts.map(c=>`<div class="person"><p>${esc(c.names)}</p><p class="num">${esc(c.num)}</p>
+    <div class="row"><a class="btn alt" href="tel:+${c.intl}">${phone}Call</a><a class="btn wa" href="https://wa.me/${c.intl}" target="_blank" rel="noopener">${chat}WhatsApp</a></div></div>`).join("");
+
+  // Countdown to Sun 17 Jan 2027, 3:00 PM Pakistan time (UTC+5)
+  const target=Date.UTC(2027,0,17,10,0,0);
+  const el=id=>document.getElementById(id);
+  const tick=()=>{let s=Math.max(0,Math.floor((target-Date.now())/1000));
+    el("cd-d").textContent=Math.floor(s/86400);s%=86400;el("cd-h").textContent=Math.floor(s/3600);s%=3600;
+    el("cd-m").textContent=Math.floor(s/60);el("cd-s").textContent=s%60;};
+  tick();const timer=setInterval(tick,1000);
+
+
+  // Music (only shown if a music.mp3 file is present next to this page)
+  const audio=el("audio"),mbtn=el("music");let hasMusic=false;
+  audio.addEventListener("loadedmetadata",()=>{hasMusic=true;mbtn.classList.add("show")});
+  const play=()=>{if(!hasMusic)return;audio.volume=.6;audio.play().then(()=>mbtn.classList.add("on")).catch(()=>{})};
+  mbtn.addEventListener("click",()=>{if(audio.paused)play();else{audio.pause();mbtn.classList.remove("on")}});
+
+  // Envelope
+  const env=el("env");let opened=false;
+  const open=()=>{if(opened)return;opened=true;play();env.classList.add("open");
+    setTimeout(()=>{env.classList.add("gone");document.body.classList.remove("locked");},1500);
+    setTimeout(()=>env.remove(),2800);};
+  el("open").addEventListener("click",open);
+  // Swipe-up buttons scroll without adding #page to the address
+  document.querySelectorAll('a.cue').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();
+    document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:"smooth"})}));
+  env.addEventListener("click",e=>{if(e.target===env)open()});
+}
+</script>
+</body>
+</html>
