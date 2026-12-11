@@ -27,7 +27,7 @@
 @font-face{font-family:"Kaushan Script";src:url(fonts/kaushan.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light;--navy:#1b1a3b;--red:#c8432a;--gold:#e59e2f;--sand:#e2caa1;--mint:#cfe4c9;--ink:#2a2420;--teal:#7fc6c4;--serif:"EB Garamond",Garamond,Georgia,serif;--script:"Kaushan Script","Brush Script MT",cursive}
 *{box-sizing:border-box;min-width:0}
-html{scroll-snap-type:y proximity;-webkit-text-size-adjust:100%}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--navy);color:var(--ink);font:17px/1.55 var(--serif);overflow-x:clip}
 body.locked{overflow:hidden;height:100svh}
 a{color:inherit}
@@ -74,7 +74,8 @@ section{position:relative;scroll-snap-align:start}
 .frame>img{display:block;width:100%;height:100%;object-fit:cover}
 #cover .frame{box-shadow:0 0 0 2px var(--gold),0 20px 60px rgba(0,0,0,.5)}
 .cue{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:2px;
-  color:#f8e8c4;font-size:14px;letter-spacing:.06em;text-decoration:none;text-shadow:0 1px 6px rgba(0,0,0,.7);padding:6px 14px;border-radius:30px;background:rgba(27,26,59,.55)}
+  color:#f8e8c4;font-size:15px;letter-spacing:.04em;white-space:nowrap;text-decoration:none;padding:8px 18px 6px;border-radius:30px;background:rgba(27,26,59,.88);box-shadow:0 0 0 1.5px var(--gold),0 4px 14px rgba(0,0,0,.35)}
+.cue:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .cue svg{width:18px;height:18px;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(4px)}}
 
@@ -145,7 +146,7 @@ h2{margin:6px 0 2px;font:400 clamp(40px,12vw,52px)/1.1 var(--script);color:var(-
     <div class="frame">
       <img src="img/cover.jpg" alt="Illustration of Aniq and Mahnoor in a garden with a fountain, golden arches and red blossoms" fetchpriority="high">
     </div>
-    <a class="cue" href="#card">Swipe up<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+    <a class="cue" href="#card">Swipe up for the invitation<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
   </section>
 
   <section id="card" aria-label="Invitation card">
@@ -156,6 +157,7 @@ h2{margin:6px 0 2px;font:400 clamp(40px,12vw,52px)/1.1 var(--script);color:var(-
       <a class="hot r2" href="tel:+923040060127" aria-label="Call Jehangir Jamali and Aniya Fatima"></a>
       <a class="hot r3" href="tel:+923343109124" aria-label="Call Taha Rizvi and Farwa Naqvi"></a>
     </div>
+    <a class="cue" href="#details">Swipe up for map &amp; RSVP<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
   </section>
 
   <section id="details" aria-label="Venue and RSVP">
