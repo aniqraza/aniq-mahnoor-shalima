@@ -74,9 +74,9 @@ section{position:relative;scroll-snap-align:start}
 .frame>img{display:block;width:100%;height:100%;object-fit:cover}
 #cover .frame{box-shadow:0 0 0 2px var(--gold),0 20px 60px rgba(0,0,0,.5)}
 .cue{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:2px;
-  color:#f8e8c4;font-size:15px;letter-spacing:.04em;white-space:nowrap;text-decoration:none;padding:8px 18px 6px;border-radius:30px;background:rgba(27,26,59,.88);box-shadow:0 0 0 1.5px var(--gold),0 4px 14px rgba(0,0,0,.35)}
+  color:#f8e8c4;font-size:15px;letter-spacing:.04em;white-space:nowrap;text-decoration:none;padding:5px 16px 3px;border-radius:30px;background:rgba(27,26,59,.88);box-shadow:0 0 0 1.5px var(--gold),0 4px 14px rgba(0,0,0,.35)}
 .cue:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.cue svg{width:18px;height:18px;animation:bob 1.6s ease-in-out infinite}
+.cue svg{width:15px;height:15px;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(4px)}}
 
 /* ---------- Card ---------- */
@@ -94,40 +94,49 @@ section{position:relative;scroll-snap-align:start}
 /* ---------- Details ---------- */
 .page{min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(var(--sand),#ddd6ae 55%,var(--mint));text-align:center}
 .page .wrap{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%}
-#details .wrap{padding-bottom:90px}
 #rsvp-page{padding-bottom:env(safe-area-inset-bottom)}
+.page .cue{position:relative;left:auto;transform:none;bottom:auto;align-self:center;margin:6px 0 calc(env(safe-area-inset-bottom) + 16px)}
+.page .band{height:clamp(70px,22vw,150px)}
+.page .wrap{padding-top:4px;padding-bottom:16px}
+.count div{padding:7px 0 6px}
 .band{display:block;width:100%;height:clamp(90px,30vw,170px);object-fit:cover;object-position:top}
 .band.flip{transform:scaleY(-1)}
 .wrap{max-width:460px;margin:0 auto;padding:8px 22px 40px}
 .kicker{margin:0;font-style:italic;font-size:19px}
-h2{margin:6px 0 2px;font:400 clamp(40px,12vw,52px)/1.1 var(--script);color:var(--navy)}
-.names{margin:0 0 8px;font-size:19px}
-.rule{display:flex;align-items:center;gap:12px;margin:26px 0 14px;font-weight:600;letter-spacing:.28em;font-size:15px;color:var(--navy)}
+h2{margin:2px 0 0;font:400 clamp(36px,10.5vw,50px)/1.1 var(--script);color:var(--navy)}
+.names{margin:0 0 8px;font-size:17px}
+.rule{display:flex;align-items:center;gap:12px;margin:18px 0 10px;font-weight:600;letter-spacing:.28em;font-size:15px;color:var(--navy)}
 .rule::before,.rule::after{content:"";flex:1;height:1.5px;background:currentColor;opacity:.55}
 .count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 4px}
 .count div{background:var(--navy);color:#f8e8c4;border-radius:10px;padding:10px 0 8px;box-shadow:inset 0 0 0 1.5px var(--gold)}
-.count b{display:block;font:600 clamp(24px,7vw,30px)/1 var(--serif);font-variant-numeric:tabular-nums;color:#fff}
+.count b{display:block;font:600 clamp(22px,6.2vw,28px)/1 var(--serif);font-variant-numeric:tabular-nums;color:#fff}
 .count span{font-size:13px;opacity:.85}
-.when{font-size:22px;font-weight:600;margin:4px 0 0;color:var(--navy)}
+.when{font-size:21px;font-weight:600;margin:4px 0 0;color:var(--navy)}
 .sub{margin:2px 0 0;font-size:18px}
 .venue-name{font-weight:600;font-size:20px;margin:0;color:var(--navy)}
-.addr{margin:2px 0 16px}
-.btns{display:grid;gap:10px}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 18px;border-radius:40px;text-decoration:none;font:600 17px/1.2 var(--serif);letter-spacing:.02em;
-  background:var(--red);color:#fff;box-shadow:0 4px 0 #8f2a17;transition:transform .15s}
+.addr{margin:2px 0 12px}
+.btns{display:grid;gap:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:6px 16px;border-radius:40px;text-decoration:none;font:600 16px/1.2 var(--serif);letter-spacing:.02em;
+  background:var(--red);color:#fff;box-shadow:0 3px 0 #8f2a17;transition:transform .15s}
 .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8f2a17}
 .btn.alt{background:var(--navy);box-shadow:0 4px 0 #0c0b22;color:#f8e8c4}
-.btn svg{width:20px;height:20px;flex:none}
+.btn svg{width:17px;height:17px;flex:none}
 .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.rsvp{display:grid;gap:12px;text-align:center}
-.person{background:rgba(255,255,255,.45);border:1px solid rgba(27,26,59,.15);border-radius:14px;padding:12px 12px 14px}
+.rsvp{display:grid;gap:10px;text-align:center}
+.person{background:rgba(255,255,255,.45);border:1px solid rgba(27,26,59,.15);border-radius:14px;padding:10px 12px 12px}
 .person p{margin:0 0 2px;font-size:17px}
-.person .num{font-weight:600;font-size:18px;color:var(--navy);margin-bottom:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.person .num{font-weight:600;font-size:18px;color:var(--navy);margin-bottom:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .person .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.person .btn{min-height:44px;font-size:15px;padding:8px 10px}
+.person .btn{min-height:36px;font-size:15px;padding:4px 10px}
 .person .wa{background:#2f7d4f;box-shadow:0 4px 0 #1d5233}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
 </style>
+<script>
+/* Always start from the envelope: no restored scroll position or #page in the address */
+try{history.scrollRestoration="manual"}catch(e){}
+if(location.hash)history.replaceState(null,"",location.pathname+location.search);
+window.addEventListener("pageshow",e=>{if(e.persisted)location.reload();else window.scrollTo(0,0)});
+</script>
 </head>
 <body class="locked">
 
@@ -204,9 +213,9 @@ h2{margin:6px 0 2px;font:400 clamp(40px,12vw,52px)/1.1 var(--script);color:var(-
 <script>
 {
   const contacts=[
-    {num:"0343 2538456",intl:"923432538456",names:"Talib Hussain & Roohi Talib"},
-    {num:"0304 0060127",intl:"923040060127",names:"Jehangir Jamali & Aniya Fatima"},
-    {num:"0334 3109124",intl:"923343109124",names:"Taha Rizvi & Farwa Naqvi"}
+    {num:"+92 343 2538456",intl:"923432538456",names:"Talib Hussain & Roohi Talib"},
+    {num:"+92 304 0060127",intl:"923040060127",names:"Jehangir Jamali & Aniya Fatima"},
+    {num:"+92 334 3109124",intl:"923343109124",names:"Taha Rizvi & Farwa Naqvi"}
   ];
   const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const phone='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>';
@@ -235,6 +244,9 @@ h2{margin:6px 0 2px;font:400 clamp(40px,12vw,52px)/1.1 var(--script);color:var(-
     setTimeout(()=>{env.classList.add("gone");document.body.classList.remove("locked");},1500);
     setTimeout(()=>env.remove(),2800);};
   el("open").addEventListener("click",open);
+  // Swipe-up buttons scroll without adding #page to the address
+  document.querySelectorAll('a.cue').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();
+    document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:"smooth"})}));
   env.addEventListener("click",e=>{if(e.target===env)open()});
 }
 </script>
